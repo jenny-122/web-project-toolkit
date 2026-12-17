@@ -1,0 +1,26 @@
+name: validate toolkit
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v6
+      - name: set up node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: install dependencies
+        run: npm install
+      - name: check typescript
+        run: npm run check
+      - name: build demo
+        run: npm run build

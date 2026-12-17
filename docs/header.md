@@ -1,0 +1,27 @@
+# responsive header
+
+The shared header keeps the gear at the left edge and the mode toggle at the right edge.
+
+On desktop, the title is centered between the controls. At widths of 640px or less, the controls sit above the centered title. Projects can include a subtitle.
+
+```ts
+import "web-project-toolkit/appearance.css";
+import "web-project-toolkit/layout.css";
+import { mountAppearanceSettings } from "web-project-toolkit/settings";
+```
+
+```html
+<main class="toolkit-page">
+  <header class="toolkit-header">
+    <div id="appearance-settings" class="toolkit-header__controls"></div>
+    <div class="toolkit-header__heading">
+      <h1>Project Title</h1>
+      <p class="toolkit-header__subtitle">Optional subtitle</p>
+    </div>
+  </header>
+</main>
+```
+
+Mount the controls into `#appearance-settings` with a project-specific storage key.
+
+`toolkit-page` standardizes the outer content width. Each application can use a narrower inner container for reading or other tasks, such as a PDF text preview. The header CSS does not style application content.
