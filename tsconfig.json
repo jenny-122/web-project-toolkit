@@ -8,6 +8,7 @@
       "DOM.Iterable"
     ],
     "moduleResolution": "Bundler",
+    "types": ["vite/client"],
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true
