@@ -4,14 +4,11 @@ This template provides theme colors, fonts, a settings panel, and browser prefer
 
 ## using it in another Vite project
 
-1. Copy `templates/appearance/appearance.css` to your project's `src/appearance.css`.
-2. Copy `templates/appearance/settings.ts` to `src/settings.ts`.
-3. Load the CSS and call `mountAppearanceSettings` from your application code.
-4. Add the Atkinson Hyperlegible Next font stylesheet to your HTML, if you want that font option.
+The files can still be copied directly, or the repository can be installed as a Git dependency and imported through its package exports.
 
 ```ts
-import "./appearance.css";
-import { mountAppearanceSettings } from "./settings";
+import "web-project-toolkit/appearance.css";
+import { mountAppearanceSettings } from "web-project-toolkit/settings";
 
 const host = document.querySelector<HTMLElement>("#appearance-settings");
 if (!host) throw new Error("settings container missing");

@@ -2,6 +2,10 @@
   "name": "web-project-toolkit",
   "private": true,
   "type": "module",
+  "exports": {
+    "./appearance.css": "./templates/appearance/appearance.css",
+    "./settings": "./templates/appearance/settings.ts"
+  },
   "scripts": {
     "dev": "vite",
     "check": "tsc --noEmit",
