@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appearance Settings Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; }
+    main { width: min(48rem, calc(100% - 2rem)); margin: 2rem auto; }
+    header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+    h1 { margin: 0 0 1rem; }
+    .sample { padding: 1rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: var(--surface-color); }
+    @media (max-width: 500px) { header { flex-wrap: wrap; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Appearance Settings Demo</h1>
+      <div id="settings"></div>
+    </header>
+    <p>Try different themes, fonts, and appearances. Preferences are saved for this demo.</p>
+    <div class="sample">
+      Sample content with <mark>highlighted text</mark>.
+      <p><a href="https://vite.dev/">Example link</a></p>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

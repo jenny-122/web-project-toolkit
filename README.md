@@ -7,6 +7,7 @@ A collection of reusable files, templates, and notes from my web development pro
 | Directory | Purpose |
 |---|---|
 | `templates/` | Starting files and configurations for new projects |
+| `examples/` | Small demos to test reusable components |
 | `docs/` | Setup instructions, references, limitations, and troubleshooting notes |
 
 I plan to add reusable CSS themes, font settings, appearance controls, and small examples as I separate them from the original projects.
@@ -28,6 +29,22 @@ Before using it in another project:
 5. Check the workflow after the first deployment.
 
 The workflow assumes the project builds successfully into a `dist/` directory.
+
+### Appearance settings
+
+`templates/appearance/`
+
+Reusable themes, fonts, settings controls, and browser preferences. See [docs/appearance.md](docs/appearance.md) for setup notes.
+
+To run the example locally:
+
+```sh
+npm install
+npm run check
+npm run dev
+```
+
+The demo is in `examples/appearance-demo/`.
 
 ## Design and customization
 
