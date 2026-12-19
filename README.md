@@ -1,80 +1,68 @@
 # web-project-toolkit
 
-A collection of reusable files, templates, and notes from my web development projects.
+a collection of reusable files, templates, and notes from my web development projects.
 
-## Contents
+## repository layout
 
-| Directory | Purpose |
-|---|---|
-| `templates/` | Starting files and configurations for new projects |
-| `examples/` | Small demos to test reusable components |
-| `docs/` | Setup instructions, references, limitations, and troubleshooting notes |
+```text
+web-project-toolkit/
+├── templates/
+│   ├── appearance/
+│   ├── layout/
+│   └── github-pages/
+├── examples/
+│   └── appearance-demo/
+├── tests/
+└── docs/
+```
 
-I plan to add reusable CSS themes, font settings, appearance controls, and small examples as I separate them from the original projects.
+## templates
 
-## Current templates
+- `templates/appearance/`: themes, fonts, search highlight colors, and browser preferences. Periwinkle is the default theme.
+- `templates/layout/`: responsive header and configurable page gutters.
+- `templates/github-pages/deploy-pages.yml`: separate build and deployment jobs for Vite projects on GitHub Pages.
 
-### GitHub Pages deployment
+See [appearance settings](docs/appearance.md) and [responsive header](docs/header.md) for usage.
 
-`templates/github-pages/deploy-pages.yml`
-
-A GitHub Actions workflow for deploying Vite projects to GitHub Pages. It uses separate build and deployment jobs.
-
-Before using it in another project:
-
-1. Copy the file to `.github/workflows/deploy-pages.yml`.
-2. Check the branch name and build commands.
-3. Configure Vite's `base` path for the repository.
-4. Enable GitHub Actions as the Pages deployment source.
-5. Check the workflow after the first deployment.
-
-The workflow assumes the project builds successfully into a `dist/` directory.
-
-### Appearance settings
-
-`templates/appearance/`
-
-Reusable themes, fonts, settings controls, and browser preferences. See [docs/appearance.md](docs/appearance.md) for setup notes.
-
-To run the example locally:
+## local development
 
 ```sh
 npm install
-npm run check
 npm run dev
 ```
 
-The demo is in `examples/appearance-demo/`.
+The local demo is in `examples/appearance-demo/`.
 
-## Design and customization
+## testing
 
-I want the appearance settings to be reusable without requiring each project to use the same layout.
+```sh
+npm run check
+npm run build
+npx playwright install chromium
+npm run test:layout
+npx playwright show-report
+```
 
-The initial components I'm interested in preserving are:
+The Playwright tests check the shared layout across viewport sizes, both appearance modes, and saved theme preferences. Screenshots are attached to the report.
 
-- Periwinkle (default), Nord, and Catppuccin themes
-- Light, dark, and system appearance
-- Font selection
-- Search highlight colors
-- Responsive layouts
-- Settings panel behavior
+## using the toolkit
 
-Some components may need to be adjusted for the application. For example, my literature database uses more horizontal space than my PDF converter.
+Install the repository as a Git dependency in a Vite project. Pin the dependency to a commit for reproducibility.
 
-## Limitations
+```ts
+import "web-project-toolkit/appearance.css";
+import "web-project-toolkit/layout.css";
+import { mountAppearanceSettings } from "web-project-toolkit/settings";
+```
 
-This setup is intended primarily for small static websites and browser-based applications.
+Each project can override the shared CSS custom properties and define its own content layout.
 
-GitHub Pages does not provide a persistent application backend. Projects requiring server-side processing, private storage, or user authentication may need additional services.
+For GitHub Pages, copy the deployment workflow, check its branch and build commands, set the Vite base path, and enable GitHub Actions as the Pages source. The workflow expects a build output in `dist/`.
 
-Browser-based applications also depend on the user's device for processing and memory. This matters for tasks such as extracting text from large PDFs.
+## limitations
 
-I will document limitations as they become relevant to actual projects.
+GitHub Pages serves static files. Applications that need a server, authentication, or persistent shared storage require additional services. Browser-based processing also depends on the device's available memory.
 
-## Documentation
+## references
 
-See [docs/references.md](docs/references.md) for documentation links and notes about adapting reusable code.
-
-## Status
-
-This repository is a work in progress. I plan to add and test reusable components incrementally as I use them in other projects.
+See [docs/references.md](docs/references.md) for links to the tools and documentation used in this repository.
