@@ -25,3 +25,14 @@ import { mountAppearanceSettings } from "web-project-toolkit/settings";
 Mount the controls into `#appearance-settings` with a project-specific storage key.
 
 `toolkit-page` uses the full available width with equal horizontal gutters. The default `--page-gutter: clamp(1rem, 2vw, 2rem)` keeps each gutter between 1rem and 2rem. Override the custom property in application CSS to change the spacing. `layout.css` imports the page styles; `page.css` can also be imported on its own. Each application can use a narrower inner container for reading or other tasks, such as a PDF text preview. Use `padding-block` for vertical application spacing to avoid overriding the shared horizontal gutters. The header CSS does not style application content.
+
+## testing the layout
+
+```sh
+npm install
+npx playwright install chromium
+npm run test:layout
+npx playwright show-report
+```
+
+The tests check equal gutters, centered headings, control and dropdown placement, overflow, and theme toggling across mobile and wide desktop viewport sizes. Each passing test attaches a screenshot to the report. The same suite runs in GitHub Actions.
