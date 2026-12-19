@@ -52,7 +52,7 @@ I want the appearance settings to be reusable without requiring each project to 
 
 The initial components I'm interested in preserving are:
 
-- Nord, Catppuccin, and Periwinkle themes
+- Periwinkle (default), Nord, and Catppuccin themes
 - Light, dark, and system appearance
 - Font selection
 - Search highlight colors

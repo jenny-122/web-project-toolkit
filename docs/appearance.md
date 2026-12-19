@@ -19,6 +19,8 @@ Add `<div id="appearance-settings"></div>` where the controls should appear.
 
 A unique `storageKey` keeps preferences separate when projects share the same GitHub Pages origin. Use `showHighlight: true` only when the project displays highlighted text.
 
+Periwinkle is the default theme for new visitors. Previously saved theme preferences are preserved.
+
 The CSS provides theme variables such as `--background-color`, `--surface-color`, and `--text-color`. Each project should keep its own layout and content styles.
 
 ## limitations

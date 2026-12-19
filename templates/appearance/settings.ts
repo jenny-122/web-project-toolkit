@@ -57,9 +57,9 @@ function loadSettings(storageKey: string): Settings {
 
   return {
     theme:
-      saved?.theme === "catppuccin" || saved?.theme === "periwinkle"
+      saved?.theme === "nord" || saved?.theme === "catppuccin" || saved?.theme === "periwinkle"
         ? saved.theme
-        : "nord",
+        : "periwinkle",
     appearance:
       saved?.appearance === "light" || saved?.appearance === "dark"
         ? saved.appearance
@@ -103,9 +103,9 @@ export function mountAppearanceSettings(host: HTMLElement, options: Options): vo
       <div class="appearance-panel" id="appearance-panel" hidden>
         <label for="appearance-theme">Theme</label>
         <select id="appearance-theme">
+          <option value="periwinkle">Periwinkle</option>
           <option value="nord">Nord</option>
           <option value="catppuccin">Catppuccin</option>
-          <option value="periwinkle">Periwinkle</option>
         </select>
         <label for="appearance-mode">Appearance</label>
         <select id="appearance-mode">

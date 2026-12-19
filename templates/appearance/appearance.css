@@ -1,5 +1,17 @@
 :root {
   --highlight-color: #c7c9ff;
+  --background-color: #fbfcff;
+  --surface-color: #eef0fa;
+  --text-color: #1d2233;
+  --muted-color: #596179;
+  --border-color: #c7cbdd;
+  --link-color: #1d2233;
+  --visited-link-color: #596179;
+  font-family: Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme="nord"][data-mode="light"] {
   --background-color: #eceff4;
   --surface-color: #e5e9f0;
   --text-color: #2e3440;
@@ -7,8 +19,6 @@
   --border-color: #d8dee9;
   --link-color: #2e3440;
   --visited-link-color: #4c566a;
-  font-family: Arial, Helvetica, sans-serif;
-  color-scheme: light;
 }
 
 :root[data-theme="nord"][data-mode="dark"] {
