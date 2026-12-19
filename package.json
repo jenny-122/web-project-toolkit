@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     "./appearance.css": "./templates/appearance/appearance.css",
+    "./page.css": "./templates/layout/page.css",
     "./layout.css": "./templates/layout/header.css",
     "./settings": "./templates/appearance/settings.ts"
   },

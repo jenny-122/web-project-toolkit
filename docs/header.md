@@ -24,4 +24,4 @@ import { mountAppearanceSettings } from "web-project-toolkit/settings";
 
 Mount the controls into `#appearance-settings` with a project-specific storage key.
 
-`toolkit-page` standardizes the outer content width. Each application can use a narrower inner container for reading or other tasks, such as a PDF text preview. The header CSS does not style application content.
+`toolkit-page` uses the full available width with equal horizontal gutters. The default `--page-gutter: clamp(1rem, 2vw, 2rem)` keeps each gutter between 1rem and 2rem. Override the custom property in application CSS to change the spacing. `layout.css` imports the page styles; `page.css` can also be imported on its own. Each application can use a narrower inner container for reading or other tasks, such as a PDF text preview. Use `padding-block` for vertical application spacing to avoid overriding the shared horizontal gutters. The header CSS does not style application content.

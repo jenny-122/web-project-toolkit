@@ -1,12 +1,8 @@
-.toolkit-page {
-  box-sizing: border-box;
-  width: min(76rem, calc(100% - clamp(2rem, 8vw, 8rem)));
-  margin-inline: auto;
-}
+@import "./page.css";
 
 .toolkit-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(2.75rem, 1fr) minmax(0, auto) minmax(2.75rem, 1fr);
   align-items: center;
   column-gap: 1rem;
   row-gap: 0.75rem;
@@ -23,6 +19,7 @@
   grid-row: 1;
   min-width: 0;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .toolkit-header__heading h1 {

@@ -1,0 +1,10 @@
+:root {
+  --page-gutter: clamp(1rem, 2vw, 2rem);
+}
+
+.toolkit-page {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
