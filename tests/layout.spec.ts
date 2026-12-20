@@ -1,15 +1,17 @@
 import { test, expect } from "@playwright/test";
 
-const widths = [320, 390, 640, 641, 768, 1440, 1920, 2560, 3440, 3840];
+const mobileBreakpoint = 640;
+const viewportHeight = 900;
+const widths = [320, 390, mobileBreakpoint, mobileBreakpoint + 1, 768, 1440, 1920, 2560, 3440, 3840];
 
 for (const width of widths) {
   for (const colorScheme of ["light", "dark"] as const) {
     test(`layout at ${width}px in ${colorScheme} mode`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
+      await page.setViewportSize({ width, height: viewportHeight });
       await page.emulateMedia({ colorScheme });
       await page.goto("/");
-      const gear = page.locator("#appearance-button");
-      const toggle = page.locator("#appearance-toggle");
+      const gear = page.locator(".appearance-settings-button");
+      const toggle = page.locator(".appearance-toggle");
       const heading = page.locator(".toolkit-header__heading");
 
       await expect(gear).toBeVisible();
@@ -18,8 +20,8 @@ for (const width of widths) {
         const rect = (selector: string) =>
           document.querySelector(selector)!.getBoundingClientRect().toJSON();
         return {
-          gear: rect("#appearance-button"),
-          toggle: rect("#appearance-toggle"),
+          gear: rect(".appearance-settings-button"),
+          toggle: rect(".appearance-toggle"),
           heading: rect(".toolkit-header__heading"),
           viewport: document.documentElement.clientWidth,
           scrollWidth: document.documentElement.scrollWidth,
@@ -33,7 +35,7 @@ for (const width of widths) {
       expect(left.left).toBeCloseTo(gutter, 0);
       expect(viewport - right.right).toBeCloseTo(gutter, 0);
       expect((title.left + title.right) / 2).toBeCloseTo(viewport / 2, 0);
-      if (width <= 640) {
+      if (width <= mobileBreakpoint) {
         expect(title.top).toBeGreaterThanOrEqual(left.bottom);
       } else {
         expect(title.left).toBeGreaterThanOrEqual(left.right);
@@ -41,7 +43,7 @@ for (const width of widths) {
       }
 
       await gear.click();
-      const panel = page.locator("#appearance-panel");
+      const panel = page.locator(".appearance-panel");
       await expect(panel).toBeVisible();
       const popup = (await panel.boundingBox())!;
       expect(popup.x).toBeGreaterThanOrEqual(0);

@@ -1,11 +1,12 @@
 @import "./page.css";
 
 .toolkit-header {
+  --header-control-width: var(--appearance-button-width, 2.75rem);
   display: grid;
-  grid-template-columns: minmax(2.75rem, 1fr) minmax(0, auto) minmax(2.75rem, 1fr);
+  grid-template-columns: minmax(var(--header-control-width), 1fr) minmax(0, auto) minmax(var(--header-control-width), 1fr);
   align-items: center;
-  column-gap: 1rem;
-  row-gap: 0.75rem;
+  column-gap: var(--header-column-gap, 1rem);
+  row-gap: var(--header-row-gap, 0.75rem);
 }
 
 .toolkit-header__controls {
@@ -27,7 +28,7 @@
 }
 
 .toolkit-header__subtitle {
-  margin: 0.5rem 0 0;
+  margin: var(--header-subtitle-margin, 0.5rem) 0 0;
   color: var(--muted-color);
 }
 

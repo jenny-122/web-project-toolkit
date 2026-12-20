@@ -55,7 +55,7 @@ import "web-project-toolkit/layout.css";
 import { mountAppearanceSettings } from "web-project-toolkit/settings";
 ```
 
-Each project can override the shared CSS custom properties and define its own content layout.
+Each project can override the shared CSS custom properties and define its own content layout. Multiple settings panels share document appearance and can be removed independently using the returned `destroy()` function. See [appearance settings](docs/appearance.md) for configuration and lifecycle details.
 
 For GitHub Pages, copy the deployment workflow, check its branch and build commands, set the Vite base path, and enable GitHub Actions as the Pages source. The workflow expects a build output in `dist/`.
 

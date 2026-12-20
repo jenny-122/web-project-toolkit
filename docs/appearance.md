@@ -19,13 +19,32 @@ Add `<div id="appearance-settings"></div>` where the controls should appear.
 
 A unique `storageKey` keeps preferences separate when projects share the same GitHub Pages origin. Use `showHighlight: true` only when the project displays highlighted text.
 
-Periwinkle is the default theme for new visitors. Previously saved theme preferences are preserved.
+The theme options are Periwinkle, Catppuccin, and Nord, in that order. The default settings are Periwinkle, System appearance, Arial, and Pastel periwinkle. Previously saved valid preferences take precedence over defaults.
 
-The CSS provides theme variables such as `--background-color`, `--surface-color`, and `--text-color`. Each project should keep its own layout and content styles.
+Override individual defaults through the optional `defaults` object:
+
+```ts
+const { destroy } = mountAppearanceSettings(host, {
+  storageKey: "my-project:appearance",
+  showHighlight: true,
+  defaults: { theme: "catppuccin" },
+});
+
+// when the controls are no longer needed
+destroy();
+```
+
+Multiple panels in a document share the same appearance. The first mounted panel initializes the settings from its storage key and defaults; later panels use the active settings. Changes are saved to all currently mounted storage keys. Use the same project storage key for panels that should share saved preferences.
+
+Call `destroy()` to remove a panel and its listeners. Mounting again in the same host automatically destroys the previous mount. Destroying the last panel leaves the current appearance applied; a new mount initializes settings from storage again.
+
+Control IDs are generated per mount. Use the `.appearance-settings-button`, `.appearance-toggle`, and `.appearance-panel` classes or accessible labels to locate controls.
+
+The CSS provides theme variables such as `--background-color`, `--surface-color`, and `--text-color`. Each project should keep its own layout and content styles. Override `--highlight-text-color` to customize highlight text; the `--appearance-button-*`, `--appearance-icon-size`, `--appearance-panel-*`, `--appearance-label-*`, `--appearance-select-padding`, and `--appearance-transition-*` properties control the shared settings UI. Existing theme color properties can still be overridden independently.
 
 ## limitations
 
-- The settings assume one settings panel per page.
+- Appearance is shared document-wide; individual page sections do not have independent themes.
 - Preferences are stored in the current browser using `localStorage`.
-- The JetBrainsMono Nerd Font loads from a third-party CDN when selected. Check its source and license before distributing copies of the font files.
+- The JetBrainsMono Nerd Font loads from a third-party CDN when selected. The demo loads Atkinson Hyperlegible Next from Google Fonts; consumers selecting it should load the font stylesheet themselves. Check the source and license before distributing font files.
 - The demo is for local testing; this repository does not automatically deploy it to GitHub Pages.

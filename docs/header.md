@@ -26,6 +26,8 @@ Mount the controls into `#appearance-settings` with a project-specific storage k
 
 `toolkit-page` uses the full available width with equal horizontal gutters. The default `--page-gutter: clamp(1rem, 2vw, 2rem)` keeps each gutter between 1rem and 2rem. Override the custom property in application CSS to change the spacing. `layout.css` imports the page styles; `page.css` can also be imported on its own. Each application can use a narrower inner container for reading or other tasks, such as a PDF text preview. Use `padding-block` for vertical application spacing to avoid overriding the shared horizontal gutters. The header CSS does not style application content.
 
+The header reserves the same width as the appearance buttons (`--appearance-button-width`, default `2.75rem`). Override it in application CSS to resize both. The header also supports `--header-column-gap` (default `1rem`), `--header-row-gap` (default `0.75rem`), and `--header-subtitle-margin` (default `0.5rem`). The responsive breakpoint remains 640px.
+
 ## testing the layout
 
 ```sh
@@ -35,4 +37,4 @@ npm run test:layout
 npx playwright show-report
 ```
 
-The tests check equal gutters, centered headings, control and dropdown placement, overflow, and theme toggling across mobile and wide desktop viewport sizes. Each passing test attaches a screenshot to the report. The same suite runs in GitHub Actions.
+The tests check equal gutters, centered headings, control and dropdown placement, overflow, and theme toggling across mobile and wide desktop viewport sizes. Each passing test attaches a screenshot to the report. The same suite runs in GitHub Actions. The local test server defaults to `127.0.0.1:4173`; set `TEST_HOST` or `TEST_PORT` to override it.
