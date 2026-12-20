@@ -54,10 +54,12 @@ test("mounted panels synchronize settings and keep unique label references", asy
   await first.getByRole("button", { name: "Settings" }).click();
   await expect(first.getByLabel("Theme", { exact: true })).toHaveValue("periwinkle");
   await first.getByLabel("Theme", { exact: true }).selectOption("catppuccin");
+  await page.keyboard.press("Escape");
   await second.getByRole("button", { name: "Settings" }).click();
   await expect(second.getByLabel("Theme", { exact: true })).toHaveValue("catppuccin");
   await second.getByLabel("Appearance", { exact: true }).selectOption("dark");
   await second.getByLabel("Highlight", { exact: true }).selectOption("aqua");
+  await page.keyboard.press("Escape");
   await first.getByRole("button", { name: "Settings" }).click();
   await expect(first.getByLabel("Appearance", { exact: true })).toHaveValue("dark");
   await expect(first.getByLabel("Highlight", { exact: true })).toHaveValue("aqua");

@@ -44,6 +44,8 @@ Control IDs are generated per mount. Use the `.appearance-settings-button`, `.ap
 
 The CSS provides theme variables such as `--background-color`, `--surface-color`, and `--text-color`. Each project should keep its own layout and content styles. Override `--highlight-text-color` to customize highlight text; the `--appearance-button-*`, `--appearance-icon-size`, `--appearance-panel-*`, `--appearance-label-*`, `--appearance-select-padding`, and `--appearance-transition-*` properties control the shared settings UI. Existing theme color properties can still be overridden independently.
 
+The appearance controls are square by default, at 2.75rem with 1.5rem icons below 1024px. At 1024px and wider, `--appearance-button-width` becomes `clamp(2.75rem, 4.5vw, 9rem)` and `--appearance-icon-size` becomes `clamp(1.5rem, 2vw, 4rem)`. The settings panel also scales its width and font size independently. Override the same properties in application CSS to customize the defaults.
+
 ## limitations
 
 - Appearance is shared document-wide; individual page sections do not have independent themes.

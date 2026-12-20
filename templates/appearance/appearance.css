@@ -2,12 +2,13 @@
   --highlight-color: #c7c9ff;
   --highlight-text-color: #11131c;
   --appearance-button-width: 2.75rem;
-  --appearance-button-height: 2.5rem;
-  --appearance-button-radius: 0.4rem;
-  --appearance-icon-size: 1.15rem;
+  --appearance-button-height: var(--appearance-button-width);
+  --appearance-button-radius: calc(var(--appearance-button-width) * 0.15);
+  --appearance-icon-size: 1.5rem;
   --appearance-panel-offset: 0.5rem;
   --appearance-panel-z-index: 20;
   --appearance-panel-width: 17rem;
+  --appearance-panel-font-size: 1rem;
   --appearance-panel-clearance: 2rem;
   --appearance-panel-padding: 1rem;
   --appearance-panel-radius: 0.5rem;
@@ -21,6 +22,15 @@
   --appearance-transition-easing: ease;
   font-family: Arial, Helvetica, sans-serif;
   color-scheme: light;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --appearance-button-width: clamp(2.75rem, 4.5vw, 9rem);
+    --appearance-icon-size: clamp(1.5rem, 2vw, 4rem);
+    --appearance-panel-width: clamp(17rem, 20vw, 30rem);
+    --appearance-panel-font-size: clamp(1rem, 1.2vw, 1.5rem);
+  }
 }
 
 :root[data-theme="nord"][data-mode="light"] {
@@ -184,6 +194,7 @@ mark {
   box-sizing: border-box;
   width: min(var(--appearance-panel-width), calc(100vw - var(--appearance-panel-clearance)));
   padding: var(--appearance-panel-padding);
+  font-size: var(--appearance-panel-font-size);
   border: 1px solid var(--border-color);
   border-radius: var(--appearance-panel-radius);
   background: var(--surface-color);

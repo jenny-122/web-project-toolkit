@@ -1,5 +1,24 @@
 :root {
-  --page-gutter: clamp(1rem, 2vw, 2rem);
+  --page-gutter: clamp(1rem, 2vw, 4rem);
+  --toolkit-body-size: 1rem;
+  --toolkit-line-height: 1.45;
+  --toolkit-heading-size: 1.5rem;
+  --toolkit-heading-line-height: 1.2;
+  --toolkit-content-title-size: 1.125rem;
+  --toolkit-content-title-line-height: 1.3;
+  --toolkit-caption-size: 0.9em;
+  --toolkit-input-height: 2.75rem;
+  --toolkit-section-spacing: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --toolkit-body-size: clamp(1rem, 1.25vw, 2.625rem);
+    --toolkit-heading-size: clamp(1.5rem, 2.1vw, 4.25rem);
+    --toolkit-content-title-size: clamp(1.125rem, 1.45vw, 3rem);
+    --toolkit-input-height: clamp(2.75rem, 3.6vw, 7.5rem);
+    --toolkit-section-spacing: clamp(0.75rem, 0.9vw, 1.75rem);
+  }
 }
 
 .toolkit-page {
@@ -7,4 +26,6 @@
   width: 100%;
   margin-inline: auto;
   padding-inline: var(--page-gutter);
+  font-size: var(--toolkit-body-size);
+  line-height: var(--toolkit-line-height);
 }

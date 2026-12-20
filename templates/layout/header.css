@@ -5,8 +5,8 @@
   display: grid;
   grid-template-columns: minmax(var(--header-control-width), 1fr) minmax(0, auto) minmax(var(--header-control-width), 1fr);
   align-items: center;
-  column-gap: var(--header-column-gap, 1rem);
-  row-gap: var(--header-row-gap, 0.75rem);
+  column-gap: var(--header-column-gap, var(--toolkit-section-spacing));
+  row-gap: var(--header-row-gap, var(--toolkit-section-spacing));
 }
 
 .toolkit-header__controls {
@@ -25,6 +25,8 @@
 
 .toolkit-header__heading h1 {
   margin: 0;
+  font-size: var(--toolkit-heading-size);
+  line-height: var(--toolkit-heading-line-height);
 }
 
 .toolkit-header__subtitle {
