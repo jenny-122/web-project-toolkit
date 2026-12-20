@@ -107,7 +107,7 @@ function renderOptions(options: readonly Option<string>[]): string {
 }
 
 function loadSettings(storage: Storage | undefined, options: Options): Settings {
-  let saved: Partial<Settings> | null = null;
+  let saved: unknown = null;
 
   try {
     saved = JSON.parse(storage?.getItem(options.storageKey) ?? "null");
@@ -115,7 +115,11 @@ function loadSettings(storage: Storage | undefined, options: Options): Settings 
     // stored preferences may be unavailable or invalid
   }
 
-  const defaults = options.defaults;
+  return normalizeAppearanceSettings(saved, options.defaults);
+}
+
+export function normalizeAppearanceSettings(values: unknown, defaults?: Partial<Settings>): Settings {
+  const saved = values && typeof values === "object" ? values as Partial<Settings> : null;
   return {
     theme: optionValue(themeOptions, saved?.theme, optionValue(themeOptions, defaults?.theme, defaultSettings.theme)),
     appearance: optionValue(appearanceOptions, saved?.appearance, optionValue(appearanceOptions, defaults?.appearance, defaultSettings.appearance)),

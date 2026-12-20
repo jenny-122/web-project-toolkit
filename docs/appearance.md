@@ -34,6 +34,8 @@ const { destroy } = mountAppearanceSettings(host, {
 destroy();
 ```
 
+Use `normalizeAppearanceSettings(values, defaults?)` from `web-project-toolkit/settings` to validate external or migrated preferences without mounting controls. Invalid or missing fields receive the configured defaults. The function returns the normalized settings and does not read or write browser storage. Map any application-specific legacy aliases before calling it.
+
 Multiple panels in a document share the same appearance. The first mounted panel initializes the settings from its storage key and defaults; later panels use the active settings. Changes are saved to all currently mounted storage keys. Use the same project storage key for panels that should share saved preferences.
 
 Call `destroy()` to remove a panel and its listeners. Mounting again in the same host automatically destroys the previous mount. Destroying the last panel leaves the current appearance applied; a new mount initializes settings from storage again.

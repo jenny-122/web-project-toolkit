@@ -159,3 +159,21 @@ test("theme palettes preserve their original appearance", async ({ page }) => {
   );
   expect(link).toBe("#eceff4");
 });
+
+test("the public normalizer validates external settings without changing storage", async ({ page }) => {
+  await page.goto("/");
+  const result = await page.evaluate(async (moduleUrl) => {
+    const { normalizeAppearanceSettings } = await import(moduleUrl);
+    const before = localStorage.getItem("web-project-toolkit:demo");
+    return {
+      normalized: normalizeAppearanceSettings({ theme: "nord", appearance: null, font: "invalid", highlight: "blue" }),
+      defaults: normalizeAppearanceSettings(null, { theme: "catppuccin" }),
+      unchanged: localStorage.getItem("web-project-toolkit:demo") === before,
+    };
+  }, settingsModule);
+  expect(result).toEqual({
+    normalized: { theme: "nord", appearance: "system", font: "arial", highlight: "blue" },
+    defaults: { theme: "catppuccin", appearance: "system", font: "arial", highlight: "periwinkle" },
+    unchanged: true,
+  });
+});
