@@ -38,9 +38,10 @@ At 1024px and wider, the shared page and appearance properties scale fluidly up 
 | `--toolkit-heading-size` | 1.5rem | clamp(1.5rem, 2.1vw, 4.25rem) |
 | `--toolkit-content-title-size` | 1.125rem | clamp(1.125rem, 1.45vw, 3rem) |
 | `--toolkit-input-height` | 2.75rem | clamp(2.75rem, 3.6vw, 7.5rem) |
+| `--toolkit-button-label-size` | 0.39 × input height | 0.39 × input height |
 | `--toolkit-section-spacing` | 0.75rem | clamp(0.75rem, 0.9vw, 1.75rem) |
 
-The page class applies the shared body size and `--toolkit-line-height` (1.45). Content title, caption (0.9em), and input height properties are available for applications to use on their own elements; individual links and inputs are not globally resized. The content title and header line heights default to 1.3 and 1.2 respectively. Existing application styles can override the defaults after importing the toolkit.
+The page class applies the shared body size and `--toolkit-line-height` (1.45). Content title, caption (0.9em), and input height properties are available for applications to use on their own elements; individual links and inputs are not globally resized. For text buttons sized with `--toolkit-input-height`, apply `font-size: var(--toolkit-button-label-size)` after `font: inherit` to preserve the default 39% label-to-height ratio. Override `--toolkit-button-label-ratio` to adjust it. The content title and header line heights default to 1.3 and 1.2 respectively. Existing application styles can override the defaults after importing the toolkit.
 
 ## testing the layout
 

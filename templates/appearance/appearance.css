@@ -4,7 +4,8 @@
   --appearance-button-width: 2.75rem;
   --appearance-button-height: var(--appearance-button-width);
   --appearance-button-radius: calc(var(--appearance-button-width) * 0.15);
-  --appearance-icon-size: 1.5rem;
+  --appearance-icon-ratio: 0.56;
+  --appearance-icon-size: calc(var(--appearance-button-width) * var(--appearance-icon-ratio));
   --appearance-panel-offset: 0.5rem;
   --appearance-panel-z-index: 20;
   --appearance-panel-width: 17rem;
@@ -27,7 +28,6 @@
 @media (min-width: 1024px) {
   :root {
     --appearance-button-width: clamp(2.75rem, 4.5vw, 9rem);
-    --appearance-icon-size: clamp(1.5rem, 2vw, 4rem);
     --appearance-panel-width: clamp(17rem, 20vw, 30rem);
     --appearance-panel-font-size: clamp(1rem, 1.2vw, 1.5rem);
   }
